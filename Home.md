@@ -62,28 +62,28 @@ Dependencies are listed for each of the three main scripts below. They can be in
 The TAPS code uses several external data sources. The `input_files` directory includes the following `.csv` files:
 * 	Economic Prediction and Policy Analysis (EPPA) model scenario data (last accessed 7 May 2021): `EPPA7_sectoral_energy_20210903.csv` and `EPPA7_nonsector_results.csv`. Further information at https://globalchange.mit.edu/research/research-tools/human-system-model (Paltsev et al., 2021). 
 *	Food and Agricultural Organization (FAO) scenario data (last accessed 21 January 2022): `FOFA2050RegionsData_all_total.csv`. From https://www.fao.org/global-perspectives-studies/food-agriculture-projections-to-2050/en/ (2018)
-*	Shared Socioeconomic Pathway (SSP) Integrated Assessment Model (IAM) scenarios for comparison (last accessed 30 April 2021): `SSP_IAM_V2_201811.csv`. From Version 2.0, DOI:110.1016/j.gloenvcha.2016.05.009 (Riahi et al., 2017)
-*	Scenarios from the sixth Coupled Model Intercomparison Project (CMIP6) for comparison (last accessed 30 April 2021): `SSP_CMIP6_201811_solvents.csv` (having shortened the sector name of "Solvents Production and Application" to "Solvents" to facilitate processing). From Version 2.0, DOI:10.5194/gmd-12-1443-2019 (Gidden et al., 2019)
+*	Shared Socioeconomic Pathway (SSP) Integrated Assessment Model (IAM) scenarios for comparison in `analyze_emissions.py` (last accessed 30 April 2021): `SSP_IAM_V2_201811.csv`. From Version 2.0, DOI:110.1016/j.gloenvcha.2016.05.009 (Riahi et al., 2017) via the SSP database (https://tntcat.iiasa.ac.at/SspDb/).
+*	Scenarios from the sixth Coupled Model Intercomparison Project (CMIP6) for comparison in `analyze_emissions.py` (last accessed 30 April 2021): `SSP_CMIP6_201811_solvents.csv` (having shortened the sector name of "Solvents Production and Application" to "Solvents" to facilitate processing). From Version 2.0, DOI:10.5194/gmd-12-1443-2019 (Gidden et al., 2019) via the SSP database (https://tntcat.iiasa.ac.at/SspDb/).
 *	Global population distribution (last accessed 28 October 2020): `gpw_v4_population_density_adjusted_rev11_2pt5_min.nc` (used for EPPA region-to-grid mapping [here](#321-eppa-scenario-trends)). From Gridded Population of the World (GPW), Version 4.11, Population Count Adjusted to Match 2015 Revision of UN WPP Country Totals, https://doi.org/10.7927/H4PN93PB (CIESIN, 2018)
 
 In addition, the emissions inventory files can be downloaded separately (using 2014 in the default code) from the following repositories:  
-*	The Community Emissions Data System’s Global Burden of Disease Major Air Pollution Sources project (CEDS<sub>GBD-MAPS</sub>) (used for most anthropogenic emissions): http://ftp.as.harvard.edu/gcgrid/data/ExtData/HEMCO/CEDS/v2020-08/, DOI:10.5281/zenodo.3754964 (McDuffie et al., 2020)
-*	The Global Fire Emissions Database (GFED) version 4.1s (used for agricultural waste burning): http://ftp.as.harvard.edu/gcgrid/data/ExtData/HEMCO/GFED4/v2015-10/, DOI:10.22033/ESGF/input4MIPs.10455, with dry matter emission factors (`GFED4_Emission_Factors.txt`) from http://www.globalfiredata.org/ar6historic.html (van Marle et al., 2017)
+*	The Community Emissions Data System’s Global Burden of Disease Major Air Pollution Sources project (CEDS<sub>GBD-MAPS</sub>), used for most anthropogenic emissions: http://ftp.as.harvard.edu/gcgrid/data/ExtData/HEMCO/CEDS/v2020-08/, DOI:10.5281/zenodo.3754964 (McDuffie et al., 2020)
+*	The Global Fire Emissions Database (GFED) version 4.1s, used for agricultural waste burning: http://ftp.as.harvard.edu/gcgrid/data/ExtData/HEMCO/GFED4/v2015-10/, DOI:10.22033/ESGF/input4MIPs.10455, with dry matter emission factors (`GFED4_Emission_Factors.txt`) from http://www.globalfiredata.org/ar6historic.html (van Marle et al., 2017)
 
-Finally, the GAINS outputs are available on https://gains.iiasa.ac.at/models/ (IAM resolution, version 4.01) after creating a free account. The default version uses ECLIPSE v6b CLE and MFR scenarios at the EMF30 sector and region resolution (one .csv file for emissions, one for activities) for all species except ammonia (Amann et al., 2011; GAINS 4.01 release notes, 2021; Klimont et al., 2017; Smith et al., 2020). For ammonia (which was outside the scope of EMF30), we use a third .csv file at GAINS sector resolution, restricted to G20 regions due to the proprietary nature of the International Energy Agency source data globally at that resolution. 
+Finally, the GAINS outputs are available on https://gains.iiasa.ac.at/models/ (IAM resolution, version 4.01) after creating a free account. The default version uses ECLIPSE v6b CLE and MFR scenarios at the EMF30 sector and region resolution (one .csv file for emissions, one for activities) for all species except ammonia (Amann et al., 2011; GAINS 4.01 release notes, 2021; Klimont et al., 2017; Smith et al., 2020). For ammonia (which was outside the scope of EMF30), we use a third .csv file at GAINS sector resolution, restricted to G20 regions due to the proprietary nature of the International Energy Agency source data. 
 
 
 ## 3 Creating Emissions Trajectories
 
 The script `scale_emissions.py` creates scenarios of future emissions based on the emissions inventory, activity projections, and intensity projections (see diagram and Equation 1 below). Users can create their own scenarios by tweaking projection trends in the code, editing the projection input files, or providing their own.
 
-(![image](https://user-images.githubusercontent.com/93683596/161362235-a7a13997-a4cb-4ac0-baf2-bc72d4a706ca.png))
+![image](https://user-images.githubusercontent.com/93683596/161362235-a7a13997-a4cb-4ac0-baf2-bc72d4a706ca.png)
 
 ![image](https://user-images.githubusercontent.com/93683596/158435064-9772b187-01ed-483a-8dcb-6e46f3d32408.png)
 
 ### 3.1 Emissions Inventories
 
-The default TAPS code uses a base year of 2014 to match the EPPA7 model ([Sect. 3.2](#32-emissions-activity-projections)). Other years (and corresponding file inputs) could be specified in the `input_years` and `input_inventories` code blocks. We use emissions inventories of precursor air pollutants from two sources:
+The default TAPS code uses a base year of 2014 to match the EPPA7 model ([Sect. 3.2](#32-emissions-activity-projections)). Other years (and corresponding file inputs) could be specified in the `input_years` and inventory code blocks. We use emissions inventories of precursor air pollutants from two sources:
 
 * CEDS<sub>GBD-MAPS</sub> for most anthropogenic emissions sources (McDuffie et al., 2020), and
 * GFED4.1s for agricultural waste burning (van Marle et al., 2017).
@@ -97,18 +97,18 @@ We use the 11-sector, 4-fuel version in McDuffie et al. (2020) because it combin
 GFED includes global (0.25°×0.25°) monthly data of open burning by category, with conversion from dry matter to specific precursor species via the emissions factors in `GFED4_Emission_Factors.txt` from http://www.globalfiredata.org/ar6historic.html (based on Akagi et al., 2011). The default code scales the agricultural waste burning category, as the only open burning category that maps to EPPA's sectoral activity projections.
 
 #### 3.1.3 Integration with Activity Data
-The `input_inventories` code block reads each data source and prepares it for regional and sectoral integration with activity data. The default code uses the following files:
-* `spc_map.csv` to map inventory species (with differing NMVOC speciation and naming conventions) for activity scaling (all NMVOC species are scaled by the same factor)
-* `sectoral_mapping_EPPA7_inventories.csv` to map inventory sectors to those in EPPA7
+The inventory input section reads each data source and prepares it for regional and sectoral integration with activity data. The default code uses the following files:
+* `spc_map.csv` to map inventory species (with differing NMVOC speciation and naming conventions) for activity scaling (all NMVOC species are scaled by the same factor).
+* `sectoral_mapping_EPPA7_inventories.csv` to map inventory sectors to those in EPPA7.
 * `CEDS_EPPA_masks_filled.nc` and `GFED_EPPA_masks_filled.nc` to map inventory grids to EPPA7 regions. 
 
 These latter files were created from `process_CEDS.py` and `process_GFED.py`, using the files in the `regional_mapping` directory. To create a new regional mapping, users can edit those files via `gen_GPW_to_EPPA_mappings.py` and re-run the processing scripts. 
 
-Once these files are ready, the default code creates dictionaries that contain 2014's total emissions (in Tg yr<sup>-1</sup>) for CEDS (`em_CEDS`; by species, fuel, sector, and region) and GFED (`em_GFED`; by species and region). Exports are available for the analysis script (`em_CEDS.csv` and `em_GFED.csv`), as well as the proportion of each species/sector's emissions from each CEDS fuel (`fuel_proportions.csv`) for manuscript Table A1. 
+Once these files are ready, the default code creates dictionaries that contain 2014's total emissions (in Tg yr<sup>-1</sup>) for CEDS (`em_CEDS`; by species, fuel, sector, and region) and GFED (`em_GFED`; by species, region, and category of open burning as "sector"). Exports are available for the analysis script (`em_CEDS.csv` and `em_GFED.csv`), as well as the proportion of each species/sector/region's emissions from each CEDS fuel (`fuel_proportions.csv`) and a global aggregation for manuscript Table A1. 
 
 ### 3.2 Emissions Activity Projections
 
-Default activity projections use scenarios from the Economic Projection and Policy Analysis model (EPPA). EPPA is a global multi-region multi-sector recursive–dynamic computable global equilibrium (CGE) model that has studied a variety of climate and economic policy impacts (Chen et al., 2015, 2017; Paltsev et al., 2005). More details are available at https://globalchange.mit.edu/research/research-tools/human-system-model. 
+Default activity projections use scenarios from the MIT Economic Projection and Policy Analysis model (EPPA). EPPA is a global multi-region multi-sector recursive–dynamic computable global equilibrium (CGE) model that has studied a variety of climate and economic policy impacts (Chen et al., 2015, 2017; Paltsev et al., 2005). More details are available at https://globalchange.mit.edu/research/research-tools/human-system-model. 
 
 #### 3.2.1 EPPA Scenario Trends
 
@@ -116,11 +116,11 @@ The default inputs include three scenarios from the EPPA7 model (described in th
 * `EPPA7_sectoral_energy_20210903.csv` (energy trends mapped to CEDS<sub>GBD-MAPS</sub> fuels via `ene_to_fuels`),  and
 * `EPPA7_nonsector_results.csv` (non-energy trends, such as population and land use)
 
-for 18 world regions and 14 economic sectors. The default code uses the full range of years given (2014, 2015, 2020, 2025...2100); this range can be edited in the `input_years` code block. 
+for 14 economic sectors and 18 regions of the world. The default code uses the full range of years given (2014, 2015, 2020, 2025...2100); this range can be edited in the `input_years` code block. 
 
 ![image](https://user-images.githubusercontent.com/93683596/158520265-fc318fab-b787-440a-8867-797b0a75f1b3.png)
 
-The `activity_scenarios` code block uses these scenarios to scale emitting activities based on each sector's scaling choice in `sectoral_mapping_EPPA7_inventories.csv`. For agriculture, land production trends are the product of EPPA land use trends (in hectares) and FAO linearly extended production-per-area total crop trends (in tonnes per hectare) &ndash; using EPPA-to-FAO regional mappings in `reg_map_EPPAFAO`, scenario mappings in `scen_map_EPPAFAO.csv`, and yield values in `FOFA2050RegionsData_all_yield.csv`.
+The code block under "Calculate activity trends" uses these scenarios to scale emitting activities based on each sector's scaling choice in `sectoral_mapping_EPPA7_inventories.csv`. For agriculture, land production trends are the product of EPPA land use trends (in hectares) and FAO linearly extended production-per-area total crop trends (in tonnes per hectare) &ndash; using EPPA-to-FAO regional mappings in `reg_map_EPPAFAO`, scenario mappings in `scen_map_EPPAFAO.csv`, and yield values in `FOFA2050RegionsData_all_yield.csv`.
 
 The resulting activity scaling trends (`act_scaling`; by scenario, sector, region, and fuel) are normalized to a base-year value of 1, and applied to each inventory species based on the proportion of its base-year emissions that came from each sector and region:
 
@@ -143,7 +143,7 @@ The default code develops emissions intensity trends based on recent GAINS scena
 
 The [external files](#2-external-data-sources) include data for the Current Legislation (CLE) scenario (2000, 2005, 2010, 2015, 2020, 2030, 2050) and Maximum Feasible Reduction (MFR) scenario (2030, 2050). Most pollutant species were provided in the Energy Modeling Forum (EMF) 30 study, while NH<sub>3</sub> data were provided separately. The following files integrate this data with the inventory and activity sources:
 
-* `GAINSEMF_sectoral_mapping.csv`: mapping sector definitions from the GAINS EMF activity file to the GAINS EMF emissions file (given their slight differences)
+* `GAINSEMF_sectoral_mapping.csv`: mapping sector definitions from the GAINS EMF activity file to the GAINS EMF emissions file (given their slight formatting differences)
 *	`CEDS_GAINSEMF_sectoral_mapping.csv`: mapping CEDS sectors and fuels to GAINS EMF sectors 
 *	`CEDS_GAINSNH3_sectoral_mapping.csv`: mapping CEDS sectors and fuels to GAINS NH<sub>3</sub> sectors 
 *	`EPPA7_GAINSEMF_regional_mapping.csv`: mapping EPPA7 to GAINS EMF regions
@@ -162,7 +162,7 @@ Emissions intensity trends are calculated by dividing the emissions time series 
 Performing this step allows for a region’s overall agricultural intensity to change based on shifts in the relative share of the emitting sectors within agriculture.
 * For all species, MFR intensities are not allowed to exceed CLE intensities (given the MFR definition as maximum feasible reduction).
 
-We also convert emissions intensity trends from the GAINS resolution to the CEDS sector-fuel level, based on each GAINS sector's emissions contribution to the CEDS sector-fuel. If a CEDS sector-fuel is not covered by GAINS, the sector's other fuels are proportionally upweighted to fill the gap. All trends are normalized to a base-year value of 1, interpolating linearly for 2014 (given the five-year GAINS values). We repeat the process to aggregate from GAINS to EPPA regions.
+We also convert emissions intensity trends from the GAINS resolution to the CEDS sector-fuel level, based on each GAINS sector's emissions contribution to the CEDS sector-fuel in the closest GAINS scenario year to our base-year. If a CEDS sector-fuel is not covered by GAINS, the sector's other fuels are proportionally upweighted to fill the gap. All trends are normalized to a base-year value of 1, interpolating linearly for 2014 (given the five-year GAINS values). We repeat the process to aggregate from GAINS to EPPA regions.
 
 Intensity trends can be exported before and after GAINS-to-CEDS/EPPA consolidation (`GAINSEMF_EFs.csv`,`GAINSNH3_EFs.csv`,`GAINS_EFs_by_EPPA_region.csv`).
 
@@ -173,7 +173,7 @@ Users can directly follow the GAINS scenarios (to 2050) or develop their own. Th
 Users can create new scenarios in the following ways:
 * Tweak the functional form &ndash; adding code for another fitting function or time horizon
 * Tweak the code &ndash; editing any fraction of the pre-fit intensity trends for region-, sector-, or fuel-specific policy
-* Combine CLE and MFR trends &ndash; as done in the SSPs using income-based assumptions (Rao et al., 2017)
+* Create hybrid scenarios from the CLE and MFR trends &ndash; as done in the SSPs using income-based assumptions (Rao et al., 2017)
 * Change the input files &ndash; editing the csv inputs to reflect different trends or region/sector combinations that are not currently specified
 * Provide new input files &ndash; based on different GAINS or GAINS-formatted scenarios
 
@@ -185,7 +185,7 @@ Finally, we combine the emissions inventories, activity scaling, and intensity s
 
 ## 4 Analysis and Visualization
 
-The script `analyze_emissions.py` reads the above scaling and base-year inventory files, calculates the scaled emissions, and plots them for analysis. We use NO<sub>2</sub> weights for NO<sub>x</sub> to match the reported totals in McDuffie et al. (2020). The resulting values are exported in `Emissions_scenarios.csv` for evaluation, and plotted for the GMD figures below. 
+The script `analyze_emissions.py` reads the above scaling and base-year inventory files, calculates the scaled emissions, and plots them for analysis. We use NO<sub>2</sub> weights for NO<sub>x</sub> to match the reported totals in McDuffie et al. (2020). The resulting values are exported in `Emissions_scenarios.csv` for evaluation, and plotted for the manuscript figures below. 
 
 ### 4.1 Figure 2
 
