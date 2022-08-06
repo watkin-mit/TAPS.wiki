@@ -39,8 +39,8 @@ Dependencies are listed for each of the three main scripts below. They can be in
 
 `scale_emissions.py` ([Sect. 3](#3-creating-emissions-trajectories))
 * `numpy` version 1.21.1
-* `pandas` version 1.1.1
-* `xarray` version 0.16.1
+* `pandas` version 1.4.2
+* `xarray` version 2022.3.0
 * `netCDF4` version 1.5.4
 * `os` (via python)
 * `io` (via python)
@@ -51,7 +51,7 @@ Dependencies are listed for each of the three main scripts below. They can be in
 
 `analyze_emissions.py` ([Sect. 4](#4-analysis-and-visualization))
 * same as above, as well as:
-* `matplotlib` version 3.3.1
+* `matplotlib` version 3.5.1
 * [stackedBarGraph](https://github.com/minillinim/stackedBarGraph)
 
 `output_for_CTM.py` ([Sect. 5](#5-creating-scaling-files-for-chemical-transport-models))
@@ -108,7 +108,7 @@ Once these files are ready, the default code creates dictionaries that contain 2
 
 ### 3.2 Emissions Activity Projections
 
-Default activity projections use scenarios from the MIT Economic Projection and Policy Analysis model (EPPA). EPPA is a global multi-region multi-sector recursive–dynamic computable global equilibrium (CGE) model that has studied a variety of climate and economic policy impacts (Chen et al., 2015, 2017; Paltsev et al., 2005). More details are available at https://globalchange.mit.edu/research/research-tools/human-system-model. 
+This version's activity projections use scenarios from the MIT Economic Projection and Policy Analysis model (EPPA). EPPA is a global multi-region multi-sector recursive–dynamic computable global equilibrium (CGE) model that has studied a variety of climate and economic policy impacts (Chen et al., 2015, 2017; Paltsev et al., 2005). More details are available at https://globalchange.mit.edu/research/research-tools/human-system-model. 
 
 #### 3.2.1 EPPA Scenario Trends
 
@@ -133,11 +133,11 @@ Users can create new scenarios in the following ways:
 * Change the input files &ndash; editing the csv inputs to reflect different energy or non-energy trends
 * Provide new input files &ndash; based on different EPPA or EPPA-formatted scenarios
 
-Users wishing to use non-EPPA models could do so after developing the corresponding mapping files. 
+Users wishing to use non-EPPA models could readily do so after developing the corresponding mapping files. 
 
 ### 3.3 Emissions Intensity Projections
 
-The default code develops emissions intensity trends based on recent GAINS scenarios (GAINS 4.01 release notes, 2021; Klimont et al., 2017). GAINS has been similarly used in the SSPs (Rao et al., 2017) as well as more recent IAM scenarios (Rafaj et al., 2021). More details are available at https://gains.iiasa.ac.at/models/index.html.
+The current version develops emissions intensity trends based on recent GAINS scenarios (GAINS 4.01 release notes, 2021; Klimont et al., 2017). GAINS has been similarly used in the SSPs (Rao et al., 2017) as well as more recent IAM scenarios (Rafaj et al., 2021). More details are available at https://gains.iiasa.ac.at/models/index.html.
 
 #### 3.3.1 Integration with Inventory and Activity Data Sources
 
@@ -168,7 +168,13 @@ Intensity trends can be exported before and after GAINS-to-CEDS/EPPA consolidati
 
 #### 3.3.3 Developing Custom Scenarios
 
-Users can directly follow the GAINS scenarios (to 2050) or develop their own. The default code applies an exponential fit to all non-constant intensity trends, allowing the potential for future innovation (beyond today's MFR levels) in scenarios that match EPPA's timespan to 2100. MFR trends are formed by merging the historical values in CLE (2000-2015) with the MFR scenario points (2030, 2050). Exponentials are fitted by up to 10000 iterations of `scipy.optimize.curve_fit` and follow the form _y = m * exp(-gt * x) + b_, restricting _b_ to positive values while leaving _m_ and _-gt_ unrestricted. Exponentials are designed to pass through base-year values of 1 and MFR waste values of zero for 2050 onward (using a base-year uncertainty weighting of 0.01 via the `sigma` parameter). Fit parameters and r-squared values are exported to `GAINSEF_fits.csv` for evaluation.
+Users can directly follow the GAINS scenarios (to 2050) or develop their own. This initially implementation applies an exponential fit to all non-constant intensity trends, allowing the potential for future innovation (beyond today's MFR levels) in scenarios that match EPPA's timespan to 2100. MFR trends are formed by merging the historical values in CLE (2000-2015) with the MFR scenario points (2030, 2050). Exponentials are fitted by up to 10000 iterations of `scipy.optimize.curve_fit` and follow the form _y = m * exp(-gt * x) + b_, restricting _b_ to positive values while leaving _m_ and _-gt_ unrestricted. Exponentials are designed to pass through base-year values of 1 and MFR waste values of zero for 2050 onward (using a base-year uncertainty weighting of 0.01 via the `sigma` parameter). Fit parameters and r-squared values are exported to `GAINSEF_fits.csv` for evaluation.
+
+The following scenarios are presented from this illustrative exercise:
+* CLE Trend Continued (fitting CLE as described above)
+* MFR Trend Continued (fitting MFR as described above)
+* MFR Midcentury (fitting MFR as described above, but holding emissions intensities constant after 2050)
+
 
 Users can create new scenarios in the following ways:
 * Tweak the functional form &ndash; adding code for another fitting function or time horizon
@@ -195,13 +201,13 @@ Figure 2 compares our global total emissions trends with corollary SSP IAM trend
 
 IAM estimates are subtracted by sectors not scaled by TAPS (aviation and open burning beyond agricultural waste), based on their emissions proportion in the best-fitting CMIP6 scenario in `CMIP6SSPdict` (since sectoral IAM emissions are not available). 
 
-### 4.2 Figure 3
+### 4.2 Figures 3 and 4
 
-Figure 3 compares our 2050 sectoral emissions with inventory values and CMIP6 corollaries. CEDS sectoral outputs are consolidated to the eight CEDS sectors in the earlier version that the SSPs employ (Hoesly et al., 2018). Each sector is appended to each bar in turn using [stackedBarGraph](https://github.com/minillinim/stackedBarGraph).
+Figures 3 and 4 compare our 2050 and 2100 sectoral emissions with inventory values and CMIP6 corollaries. CEDS sectoral outputs are consolidated to the eight CEDS sectors in the earlier version that the SSPs employ (Hoesly et al., 2018). Each sector is appended to each bar in turn using [stackedBarGraph](https://github.com/minillinim/stackedBarGraph).
 
-### 4.3 Figure 4
+### 4.3 Figures 5 and 6
 
-Figure 4 compares our 2050 regional emissions with inventory values and CMIP6 totals. Each region is appended to each bar in turn using  [stackedBarGraph](https://github.com/minillinim/stackedBarGraph), with a separate global treatment for CMIP6 (given regional definition discrepancies).
+Figures 5 and 6 compare our 2050 and 2100 regional emissions with inventory values and CMIP6 totals. Each region is appended to each bar in turn using  [stackedBarGraph](https://github.com/minillinim/stackedBarGraph), with a separate global treatment for CMIP6 (given regional definition discrepancies).
 
 ## 5 Creating Scaling Files for Chemical Transport Models
 The script `output_for_CTM.py` inputs the above scaling files to create gridded netCDF outputs for global chemical transport models (to help assess pollutant concentrations and health impacts). Before running, users should specify an output location and ensure sufficient computational capacity, memory, and storage (10-100+ GB, depending on number of scenario-years). Creating monthly files for several decades could take hours of cluster computing time per scenario. The code produces files that match the file format and metadata of each inventory, to streamline the multiplication of those base-year inventories by the exported scaling factors. Alternative formats (or space-speed trade-offs of file creation) could be chosen depending on the model of application. 
