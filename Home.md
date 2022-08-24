@@ -4,7 +4,7 @@ _Contact: Will Atkinson (watkin@mit.edu)_
 
 _Alternative Contacts: Noelle E. Selin (selin@mit.edu), Sebastian Eastham (seastham@mit.edu)_
 
-Welcome! This is the user manual for TAPS v1.0, as submitted to Geoscientific Model Development. The associated preprint is open for review at https://gmd.copernicus.org/preprints/gmd-2022-103/. You can report bugs, suggest features or view the source code on [GitHub](https://github.com/watkin-mit/GMD_TAPS).
+Welcome! This is the user manual for TAPS v1.0, as submitted to Geoscientific Model Development. The associated preprint is available at https://gmd.copernicus.org/preprints/gmd-2022-103/. You can report bugs, suggest features or view the source code on [GitHub](https://github.com/watkin-mit/GMD_TAPS).
 
 ## Contents
   * [1 Language, License, and Dependencies](#1-language--license--and-dependencies)
